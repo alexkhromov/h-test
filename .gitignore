@@ -1,0 +1,31 @@
+# ---- Claude Code: вся история, контекст, настройки, креды ----
+.claude/
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+
+# ---- Секреты ----
+config/.env
+config/.env.*
+!config/.env.example
+*.local.*
+postman/environments/*.json
+!postman/environments/*.example.json
+playwright/.auth/
+
+# ---- Node ----
+node_modules/
+
+# ---- Отчёты / артефакты ----
+reports/
+test-results/
+playwright-report/
+blob-report/
+db/results/
+*.log
+
+# ---- OS ----
+.DS_Store
+Thumbs.db

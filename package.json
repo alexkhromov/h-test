@@ -1,0 +1,26 @@
+{
+  "name": "h-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QA automation: Web UI, API, DB",
+  "scripts": {
+    "test:all": "node scripts/run-tests.js all",
+    "test:web:all": "node scripts/run-tests.js web all",
+    "test:web:smoke": "node scripts/run-tests.js web smoke",
+    "test:api:all": "node scripts/run-tests.js api all",
+    "test:api:health": "node scripts/run-tests.js api health",
+    "test:postman:all": "node scripts/run-tests.js postman all",
+    "sync": "node scripts/sync-test-scripts.js",
+    "ui": "playwright test --ui",
+    "codegen": "playwright codegen",
+    "report": "playwright show-report reports/playwright",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.5",
+    "newman": "^6.2.1",
+    "typescript": "^5.6.0"
+  }
+}
