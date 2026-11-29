@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./config/.env)",
+      "Read(./config/.env.*)",
+      "Read(./postman/environments/**)",
+      "Read(./playwright/.auth/**)"
+    ]
+  }
+}

@@ -43,11 +43,11 @@ if ($local -or $remote) {
 
 # Свой файл секретов для проекта
 $envFile = Join-Path $Path 'config\.env'
-if (-not (Test-Path $envFile)) { Copy-Item (Join-Path $Path 'config\.env.example') $envFile }
+if (-not (Test-Path $envFile)) { Copy-Item (Join-Path $Path 'config\env.example') $envFile }
 
 if (-not $SkipInstall) {
     Push-Location $Path
-    try { npm ci } finally { Pop-Location }
+    try { Invoke-Native npm @('ci') } finally { Pop-Location }
 }
 
 $key = Get-ClaudeProjectKey $Path

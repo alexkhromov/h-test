@@ -9,7 +9,6 @@
 # ---- Секреты ----
 config/.env
 config/.env.*
-!config/.env.example
 *.local.*
 postman/environments/*.json
 !postman/environments/*.example.json

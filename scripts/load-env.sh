@@ -5,7 +5,7 @@
 _root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 _env_file="${1:-$_root/config/.env}"
 if [ ! -f "$_env_file" ]; then
-  echo "Файл $_env_file не найден. Скопируйте config/.env.example в config/.env" >&2
+  echo "Файл $_env_file не найден. Скопируйте config/env.example в config/.env" >&2
   return 1 2>/dev/null || exit 1
 fi
 set -a

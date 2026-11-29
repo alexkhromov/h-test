@@ -18,6 +18,7 @@ try { $main = Get-MainRoot $root } catch { $main = $root }
 try { $branch = Invoke-Git -C $root branch --show-current } catch { $branch = '?' }
 
 $configDir = Join-Path $main '.claude'
+Install-ClaudeSettings $main
 $key = Get-ClaudeProjectKey $root
 Write-Host "Проект (ветка): $branch"
 Write-Host "Папка:          $root"

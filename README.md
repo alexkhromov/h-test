@@ -2,6 +2,8 @@
 
 Автотесты: Web UI (Playwright), API (Playwright + Postman/Newman), запросы в БД.
 
+> **Новичку — начать с [ONBOARDING.md](ONBOARDING.md)**: установка, клонирование, создание своего проекта.
+
 ## Шаблон и проекты
 Ветка **`main` — шаблон**. Каждый тестируемый проект — **своя ветка от `main` в своей папке**
 (git worktree). У каждой папки свои секреты (`config/.env`), свои `node_modules`
@@ -31,7 +33,7 @@ C:\QA\HES\
 | Список проектов | любая | `git worktree list` |
 | Удалить папку проекта (ветка останется) | папка шаблона | `git worktree remove ..\h-test-projects\bank-x` |
 
-`new-project.ps1` создаёт ветку от `main`, папку проекта, копирует `config\.env.example` → `config\.env`
+`new-project.ps1` создаёт ветку от `main`, папку проекта, копирует `config\env.example` → `config\.env`
 и выполняет `npm ci`. После этого — заполнить `config\.env` проекта.
 
 Правила:
@@ -49,10 +51,12 @@ C:\QA\HES\
 
 ## Первый запуск
 ```powershell
-npm install
-npx playwright install chromium
-Copy-Item config\.env.example config\.env   # заполнить значения
+git clone https://github.com/alexkhromov/h-test.git
+cd h-test
+.\scripts\setup.ps1     # npm ci, браузер Playwright, config\.env и .claude\settings.json из шаблонов
 ```
+Настройки Claude для проекта (запрет читать секреты) хранятся в git как шаблон `config/claude/settings.json`;
+`setup.ps1` и `claude.ps1` копируют его в `.claude/settings.json`, если там его нет.
 
 ## Запуск тестов
 Каждый тест — отдельная команда. Команда сама загружает `config/.env` в окружение и запускает тест —
@@ -114,10 +118,11 @@ source scripts/load-env.sh
 
 ## Структура
 ```
-config/            .env.example (шаблон), .env (секреты, игнор)
+config/            env.example (шаблон), .env (секреты, игнор)
 scripts/           run-tests.js (запуск тестов + загрузка env), sync-test-scripts.js (npm run sync),
                    lib/suites.js (наборы тестов), load-env.ps1/.sh, claude.ps1/.sh,
-                   new-project.ps1 (новый проект из шаблона), lib/common.ps1
+                   new-project.ps1 (новый проект из шаблона), setup.ps1 (настройка после clone), lib/common.ps1
+config/claude/     settings.json — шаблон настроек Claude (копируется в .claude/)
 tests/web/         pages/ (Page Objects), specs/
 tests/api/         clients/, specs/
 tests/fixtures/    общие хелперы

@@ -19,7 +19,7 @@ _Шаблон (main). В ветке проекта заменить описан
 - `tests/fixtures/` — общие хелперы и фикстуры
 - `postman/collections/` — коллекции Postman (запуск через Newman)
 - `db/queries/` — SQL-запросы
-- `config/.env` — секреты (в .gitignore), шаблон — `config/.env.example`
+- `config/.env` — секреты (в .gitignore), шаблон — `config/env.example`
 - `scripts/run-tests.js` — единый запуск тестов, сам грузит `config/.env`; наборы описаны в `scripts/lib/suites.js`
 
 ## Запуск тестов
@@ -29,6 +29,6 @@ _Шаблон (main). В ветке проекта заменить описан
 
 ## Правила
 - Значения из окружения брать через `process.env` / `requireEnv()`; ничего не хардкодить.
-- Новую переменную — сразу добавлять в `config/.env.example` с пустым значением.
+- Новую переменную — сразу добавлять в `config/env.example` с пустым значением.
 - Не читать `config/.env` и окружения Postman.
 - SQL на общих стендах — только SELECT, если явно не сказано иное.

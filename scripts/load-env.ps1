@@ -18,7 +18,7 @@ $root = Split-Path $PSScriptRoot -Parent
 if (-not $EnvFile) { $EnvFile = Join-Path $root 'config\.env' }
 
 if (-not (Test-Path $EnvFile)) {
-    Write-Error "Файл $EnvFile не найден. Скопируйте config\.env.example в config\.env и заполните."
+    Write-Error "Файл $EnvFile не найден. Скопируйте config\env.example в config\.env и заполните."
     exit 1
 }
 
