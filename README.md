@@ -2,6 +2,47 @@
 
 Автотесты: Web UI (Playwright), API (Playwright + Postman/Newman), запросы в БД.
 
+## Шаблон и проекты
+Ветка **`main` — шаблон**. Каждый тестируемый проект — **своя ветка от `main` в своей папке**
+(git worktree). У каждой папки свои секреты (`config/.env`), свои `node_modules`
+и **свой контекст Claude** — история сессий и память проектов не смешиваются.
+
+```
+C:\QA\HES\
+├─ h-test\                  ← шаблон, ветка main. Здесь же общий .claude\ (вход в Claude один на всё)
+│  └─ .claude\projects\
+│     ├─ C--QA-HES-h-test\                       ← контекст шаблона
+│     ├─ C--QA-HES-h-test-projects-bank-x\       ← контекст проекта bank-x
+│     └─ C--QA-HES-h-test-projects-crm-y\        ← контекст проекта crm-y
+└─ h-test-projects\
+   ├─ bank-x\               ← проект, ветка bank-x: свой config\.env, свои тесты
+   └─ crm-y\                ← проект, ветка crm-y
+```
+
+| Задача | Где выполнять | Команда |
+|---|---|---|
+| Создать новый проект | папка шаблона `h-test` | `.\scripts\new-project.ps1 bank-x` |
+| Создать проект в другой папке | папка шаблона | `.\scripts\new-project.ps1 bank-x -Path D:\work\bank-x` |
+| Подключить проект, уже существующий на GitHub (другой ПК) | папка шаблона | `.\scripts\new-project.ps1 bank-x` (ветка подхватится сама) |
+| Опубликовать ветку проекта | папка проекта | `git push -u origin bank-x` |
+| Работать с Claude в проекте | папка проекта | `cd ..\h-test-projects\bank-x` → `.\scripts\claude.ps1` |
+| Продолжить последнюю сессию Claude проекта | папка проекта | `.\scripts\claude.ps1 --continue` |
+| Подтянуть в проект обновления шаблона | папка проекта | `git merge main` |
+| Список проектов | любая | `git worktree list` |
+| Удалить папку проекта (ветка останется) | папка шаблона | `git worktree remove ..\h-test-projects\bank-x` |
+
+`new-project.ps1` создаёт ветку от `main`, папку проекта, копирует `config\.env.example` → `config\.env`
+и выполняет `npm ci`. После этого — заполнить `config\.env` проекта.
+
+Правила:
+- **Не переключать ветки в папке шаблона** (`git checkout bank-x` в `h-test`) — контекст Claude и
+  `config\.env` станут общими с шаблоном. `claude.ps1` предупредит, если это случилось.
+- Изменения, нужные всем проектам (скрипты, конфиги), делать в шаблоне (`main`), затем `git merge main` в проектах.
+- Описание конкретного проекта (стенды, особенности, договорённости) — в `CLAUDE.md` ветки проекта:
+  Claude прочитает его при запуске в папке проекта.
+- Удаление папки проекта не удаляет его контекст Claude: он остаётся в `h-test\.claude\projects\<ключ>`;
+  если не нужен — удалить эту папку вручную.
+
 ## Требования
 - Node.js 20+ (LTS)
 - PowerShell 5.1+ или Git Bash
@@ -63,17 +104,20 @@ source scripts/load-env.sh
 Переменные живут только в текущем процессе — в систему/профиль не пишутся.
 
 ## Claude Code
-Запускать через скрипт, чтобы вся история, контекст, память и настройки хранились в `.claude/` проекта:
+Запускать **только через скрипт** из папки шаблона или проекта:
 ```powershell
 .\scripts\claude.ps1
 ```
-Папка `.claude/` в `.gitignore`.
+Скрипт покажет, какой проект (ветка) и какой контекст используется. Все данные Claude (история, память,
+настройки, вход) хранятся в `h-test\.claude\` шаблона, контекст разделяется по папкам проектов
+(см. «Шаблон и проекты»). Папка `.claude/` в `.gitignore`.
 
 ## Структура
 ```
 config/            .env.example (шаблон), .env (секреты, игнор)
 scripts/           run-tests.js (запуск тестов + загрузка env), sync-test-scripts.js (npm run sync),
-                   lib/suites.js (наборы тестов), load-env.ps1/.sh, claude.ps1/.sh
+                   lib/suites.js (наборы тестов), load-env.ps1/.sh, claude.ps1/.sh,
+                   new-project.ps1 (новый проект из шаблона), lib/common.ps1
 tests/web/         pages/ (Page Objects), specs/
 tests/api/         clients/, specs/
 tests/fixtures/    общие хелперы
