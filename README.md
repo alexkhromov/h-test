@@ -92,6 +92,34 @@ cd h-test
 
 Новый набор тестов (например, `tests/db/specs`) — добавить строку в `scripts/lib/suites.js` и выполнить `npm run sync`.
 
+### Запуск напрямую через `npx playwright`
+Playwright можно запускать и без `npm run`: `playwright.config.ts` сам подгружает `config/.env`
+(уже заданные переменные окружения не перезаписываются). Выполнять из корня папки проекта.
+
+| Что запустить | Команда |
+|---|---|
+| Один файл | `npx playwright test tests/web/specs/login.spec.ts` |
+| Все web-тесты | `npx playwright test --project=web` |
+| Все API-тесты | `npx playwright test --project=api` |
+| Все тесты Playwright (web + api) | `npx playwright test` |
+| Тест по названию | `npx playwright test -g "успешный вход"` |
+| Тест по номеру строки | `npx playwright test tests/web/specs/login.spec.ts:8` |
+| С открытым браузером | `npx playwright test tests/web/specs/login.spec.ts --headed` |
+| Пошаговая отладка (Inspector) | `npx playwright test tests/web/specs/login.spec.ts --debug` |
+| UI-режим (выбор и перезапуск тестов, trace) | `npx playwright test --ui` |
+| Повторить N раз (проверка стабильности) | `npx playwright test tests/web/specs/login.spec.ts --repeat-each=5` |
+| В один поток | `npx playwright test --workers=1` |
+| Только список тестов, без запуска | `npx playwright test --list` |
+| Открыть HTML-отчёт | `npx playwright show-report reports/playwright` |
+| Открыть trace упавшего теста | `npx playwright show-trace test-results/<папка теста>/trace.zip` |
+| Записать действия в браузере в код (codegen) | `npx playwright codegen <адрес стенда>` |
+| Установить/обновить браузер | `npx playwright install chromium` |
+
+Другой файл конфига: `$env:ENV_FILE` здесь **не работает** (его читает только `run-tests.js`) —
+загрузите нужный файл в сессию: `.\scripts\load-env.ps1 -EnvFile config\.env.stage`, затем `npx playwright test ...`
+(переменные из сессии важнее `config/.env`).
+`npx` не запускает Postman-коллекции — для них только `npm run test:postman:*`.
+
 ## Секреты
 Все секреты — в `config/.env` (в git не попадает). Команды `npm run test:*` загружают его сами
 (в Newman переменные `PM_xxx` попадают как `{{xxx}}`).

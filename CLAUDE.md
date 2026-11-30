@@ -11,7 +11,12 @@
 - В ветке проекта сюда, в раздел «Проект», записывать описание проекта: стенды (без URL и секретов), модули, договорённости.
 
 ## Проект
-_Шаблон (main). В ветке проекта заменить описанием проекта._
+Ipak Yuli Finance — бэк-офис (BO).
+- Стенд: dev. Адрес и креды — только в `config/.env` (`WEB_BASE_URL`, `WEB_USER`, `WEB_PASSWORD`).
+- Авторизация: Keycloak (realm `Backoffice`, client `bo-portal`); неавторизованный пользователь
+  редиректится на страницу входа Keycloak (поля `#username`, `#password`, кнопка `#kc-login`).
+- После входа — SPA на Ant Design, в шапке главное меню (Задачи, Заявки, Кредиты, ИП, …).
+- Тесты: `tests/web/specs/login.spec.ts` (Page Object `tests/web/pages/LoginPage.ts`).
 
 ## Структура
 - `tests/web/` — UI-тесты Playwright (Page Object: `pages/`, тесты: `specs/`)
