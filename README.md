@@ -127,6 +127,7 @@ source scripts/load-env.sh
 config/            env.example (шаблон), .env (секреты, игнор)
 scripts/           run-tests.js (запуск тестов + загрузка env), sync-test-scripts.js (npm run sync),
                    lib/suites.js (наборы тестов), load-env.ps1/.sh, claude.ps1/.sh,
+                   set-secret.ps1 (записать значение в config\.env, не показывая файл),
                    new-project.ps1 (новый проект из шаблона), setup.ps1 (настройка после clone), lib/common.ps1
 config/claude/     settings.json — шаблон настроек Claude (копируется в .claude/)
 tests/web/         pages/ (Page Objects), specs/
