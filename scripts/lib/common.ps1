@@ -62,7 +62,7 @@ function Install-ClaudeSettings([string]$MainRoot) {
     Write-Host "Создан .claude\settings.json из config\claude\settings.json"
 }
 
-# Так Claude Code называет папку контекста проекта: C:\QA\HES\h-test -> C--QA-HES-h-test
+# Так Claude Code называет папку контекста проекта: C:\work\h-test -> C--work-h-test
 function Get-ClaudeProjectKey([string]$Path) {
     return ($Path -replace '[^A-Za-z0-9]', '-')
 }

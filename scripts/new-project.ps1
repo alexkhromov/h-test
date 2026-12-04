@@ -60,4 +60,3 @@ Write-Host ''
 Write-Host 'Дальше:'
 Write-Host "  cd `"$Path`""
 Write-Host '  .\scripts\claude.ps1'
-Write-Host "  git push -u origin $Name     # опубликовать ветку"
